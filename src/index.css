@@ -1,0 +1,31 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-background text-on-surface min-h-screen font-inter;
+    background-image: 
+        radial-gradient(at 0% 0%, rgba(109, 59, 215, 0.15) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(76, 215, 246, 0.1) 0px, transparent 50%);
+    background-attachment: fixed;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-surface/70 backdrop-blur-xl border border-white/10;
+  }
+  
+  .neon-border-focus {
+    @apply transition-all duration-300;
+  }
+  
+  .neon-border-focus:focus-within {
+    @apply border-secondary shadow-[0_0_10px_rgba(76,215,246,0.3)];
+  }
+
+  .btn-primary {
+    @apply py-4 rounded-xl bg-gradient-to-r from-inverse-primary to-secondary text-surface font-montserrat font-semibold flex items-center justify-center space-x-2 active:scale-95 transition-transform shadow-lg shadow-primary/20;
+  }
+}
